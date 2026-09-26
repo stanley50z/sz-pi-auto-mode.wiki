@@ -8,7 +8,7 @@ This is only a planned integration. No implementation files, API contracts, or m
 
 ## Design implication
 
-Because the goal is to expose a Pi session through a personal chat surface, this integration is likely to need clear boundaries around:
+Because the goal is to expose a Pi session through a personal chat surface, a future implementation will need clear boundaries around:
 
 - authentication or account association
 - message transport between WeChat and the Pi session
@@ -26,4 +26,4 @@ When implementation starts, this page should be expanded with:
 
 ## Evidence
 
-- [`README.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/README.md)
+- [`README.md`](https://github.com/stanley50z/sz-pi-auto-mode/blob/main/README.md)

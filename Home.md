@@ -1,39 +1,23 @@
-# OpenWiki quickstart
+# Automode OpenWiki
 
-This repository is an early-stage Pi extension centered on an autonomous mode launched with `pi automode`. The current source evidence describes two planned capabilities:
+Automode is a repository-scoped Pi extension launched with `/automode`. A guarded Main Session owns the Coordinator, which dispatches independent Ticket Sessions through four selectable stages: Auto-Triage, Auto-Grilling, Auto-Implement, and Auto-Review.
 
-- a **workflow system** inspired by Claude Code and Ben Davis's Pi workflow implementation
-- a **personal WeChat channel** extraction so a Pi session can be accessed through personal WeChat
+The launch Bridge hands the child process an immutable **Automode Runtime Snapshot**. Auto-Grilling and Auto-Review use three fixed Panel seats—Pi / `openai-codex/gpt-6-astra`, Pi / `github-copilot/claude-fable-5`, and Pi / `azure-foundry/FW-Kimi-K3`—and add the captured Main Session execution as a fourth seat only when its provider/model matches none of the fixed seats. Personal-WeChat remains outside the Automode MVP.
 
-Start here, then follow the section pages below for the small set of concepts that currently exist in the repo.
+## Start here
 
-## What this wiki covers
+- [Detailed quickstart](quickstart) — task routing, source entry points, focused tests, and minimal validation commands.
+- [Architecture overview](Architecture-overview) — system boundaries, durable run state, startup ordering, and lifecycle controls.
+- [Launch and automation](Launch-and-automation) — `/automode` handoff, snapshot integrity, stage selection, and local documentation refresh.
+- [Coordinator](architecture-coordinator) — tracker reconciliation, dispatch, retries, and Ticket Session lifecycle.
+- [Dashboard](architecture-dashboard) — loopback dashboard, supervision projection, and Tailscale exposure.
+- [Panels](architecture-panels) — fixed/inherited seats and review or grilling behavior.
+- [Skills catalog](skills-catalog) — bundled skill ownership, attestation, and stage mapping.
+- [Operations](Operations) — issue coordination and local-only OpenWiki maintenance.
 
-- the product shape and why the repo exists
-- the few known architecture boundaries
-- the intended launch and automation surface described by the source docs
-- the repository's operating conventions for issue tracking and local OpenWiki updates
+## Source anchors
 
-## Major sections
-
-- [Architecture overview](Architecture-overview)
-- [Launch and automation](Launch-and-automation)
-- [Integrations](WeChat-integration)
-- [Operations](Operations)
-
-## Canonical source docs
-
-- [`README.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/README.md) — top-level product framing and launch phrase
-- [`docs/agents/issue-tracker.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/docs/agents/issue-tracker.md) — GitHub issue workflow
-- [`docs/agents/domain.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/docs/agents/domain.md) — how domain docs are meant to be consumed
-- [`docs/agents/triage-labels.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/docs/agents/triage-labels.md) — label mapping for skills and triage
-
-## Source evidence
-
-- [`README.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/README.md) — product summary and planned capabilities
-- [`AGENTS.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/AGENTS.md) — OpenWiki and issue-tracker guidance
-- [`CLAUDE.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/CLAUDE.md) — same OpenWiki guidance in a second agent-facing file
-
-## Notes for future updates
-
-There is no application code or domain model checked in yet, so the wiki intentionally stays high-level. When implementation files appear, the first follow-up should be a tighter architecture page and a source map for entrypoints, packages, and tests.
+- [`README.md`](https://github.com/stanley50z/sz-pi-auto-mode/blob/main/README.md)
+- [`CONTEXT.md`](https://github.com/stanley50z/sz-pi-auto-mode/blob/main/CONTEXT.md)
+- [`docs/automode-launch.md`](https://github.com/stanley50z/sz-pi-auto-mode/blob/main/docs/automode-launch.md)
+- [`src/capability-profile.ts`](https://github.com/stanley50z/sz-pi-auto-mode/blob/main/src/capability-profile.ts)

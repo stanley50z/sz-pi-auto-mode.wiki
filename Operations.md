@@ -2,9 +2,13 @@
 
 This repository's current operating conventions come from the agent guidance files and the agent-domain docs.
 
+## Focused validation
+
+The package uses TypeScript compilation followed by Node's built-in test runner. `npm run build` is the smallest compile check. Focused tests run from `dist/test/*.test.js`; use the commands named by the relevant wiki page. `npm test` is the broad package check, while `npm run prove:handoff` is conditional for process-handoff changes because it builds and runs the terminal proof. The deterministic Full-Auto journey is the narrow cross-stage smoke test when Coordinator, workspace, or Panel wiring changes; use the full suite only for package-wide lifecycle or shipped-surface changes. Coordinator, tracker, workspace, Ticket Session, and Panel changes have narrower commands in their page metadata; use broader checks only for cross-boundary or package registration changes.
+
 ## Issue tracking
 
-The repo treats GitHub Issues as the system of record for issues and specs. `docs/agents/issue-tracker.md` is the canonical source for the `gh`-based issue workflow, including:
+The repo treats GitHub Issues as the system of record for issues and specs. The live Automode Coordinator also consumes complete GitHub snapshots and writes one updateable Automode bookkeeping comment per item through `GitHubTracker`; `architecture/coordinator.md` is canonical for that runtime contract. `docs/agents/issue-tracker.md` remains the canonical source for the human `gh`-based issue workflow, including:
 
 - creating issues
 - reading issues and comments
@@ -18,10 +22,10 @@ That makes GitHub the main coordination surface for future work items.
 OpenWiki is maintained locally using the saved ChatGPT-subscription login:
 
 ```sh
-OPENWIKI_PROVIDER=openai-chatgpt openwiki code --update --print
+OPENWIKI_PROVIDER=openai-chatgpt OPENWIKI_MODEL_ID=gpt-5.6-luna openwiki code --update --print
 ```
 
-The repository intentionally has no OpenWiki CI workflow. `AGENTS.md` and `CLAUDE.md` both point readers to `openwiki/quickstart.md` and warn against hand-editing generated OpenWiki pages unless explicitly asked.
+The repository intentionally has no OpenWiki CI workflow. The agent-facing OpenWiki guidance in `AGENTS.md` and `CLAUDE.md` says that this repository uses OpenWiki for recurring code documentation, directs readers to `openwiki/quickstart.md` and its links to architecture, workflows, integrations, and operations, preserves the local-only `OPENWIKI_PROVIDER=openai-chatgpt OPENWIKI_MODEL_ID=gpt-5.6-luna openwiki code --update --print` command, and warns against hand-editing generated OpenWiki pages unless explicitly asked.
 
 ## Repo conventions worth preserving
 
@@ -32,6 +36,6 @@ The repository intentionally has no OpenWiki CI workflow. `AGENTS.md` and `CLAUD
 
 ## Evidence
 
-- [`AGENTS.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/AGENTS.md)
-- [`CLAUDE.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/CLAUDE.md)
-- [`docs/agents/issue-tracker.md`](https://github.com/stanley50z/sz-pi-full-auto/blob/main/docs/agents/issue-tracker.md)
+- [`AGENTS.md`](https://github.com/stanley50z/sz-pi-auto-mode/blob/main/AGENTS.md)
+- [`CLAUDE.md`](https://github.com/stanley50z/sz-pi-auto-mode/blob/main/CLAUDE.md)
+- [`docs/agents/issue-tracker.md`](https://github.com/stanley50z/sz-pi-auto-mode/blob/main/docs/agents/issue-tracker.md)
